@@ -43,7 +43,7 @@ This project is a **multi-tenant task management system** with **database-level 
 
 1. Clone the repository:
 ```bash
-git clone
+git clone git@github.com:safwanvk/multi-tenant-taskmanager.git
 cd multi-tenant-taskmanager
 ```
 
