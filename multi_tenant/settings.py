@@ -47,6 +47,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'multi_tenant.middleware.TenantMiddleware'
 ]
 
 ROOT_URLCONF = 'multi_tenant.urls'
@@ -73,12 +74,35 @@ WSGI_APPLICATION = 'multi_tenant.wsgi.application'
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    "default": {},
+
+    "taskmanager_main": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": "taskmanager_main",
+        "USER": "postgres",
+        "PASSWORD": "postgres",
+        "HOST": "localhost",
+        "PORT": "5432",
+    },
+    "taskmanager_org_a": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": "taskmanager_org_a",
+        "USER": "postgres",
+        "PASSWORD": "postgres",
+        "HOST": "localhost",
+        "PORT": "5432",
+    },
+    "taskmanager_org_b": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": "taskmanager_org_b",
+        "USER": "postgres",
+        "PASSWORD": "postgres",
+        "HOST": "localhost",
+        "PORT": "5432",
+    },
 }
 
+DATABASE_ROUTERS = ["multi_tenant.db_router.TenantRouter"]
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
