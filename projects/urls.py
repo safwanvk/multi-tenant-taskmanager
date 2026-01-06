@@ -4,5 +4,4 @@ from projects.views import ProjectViewSet
 router = DefaultRouter()
 router.register(r'projects', ProjectViewSet, basename='projects')
 
-urlpatterns = []
-urlpatterns += router.urls
+urlpatterns = router.urls
