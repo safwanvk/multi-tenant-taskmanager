@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'core',
+    'projects'
 ]
 
 MIDDLEWARE = [
@@ -76,31 +77,29 @@ WSGI_APPLICATION = 'multi_tenant.wsgi.application'
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
 DATABASES = {
-    "default": {},
-
-    "taskmanager_main": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": "taskmanager_main",
-        "USER": "postgres",
-        "PASSWORD": "postgres",
-        "HOST": "localhost",
-        "PORT": "5432",
+    'default': {  # main database
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'taskmanager_main',
+        'USER': 'postgres',
+        'PASSWORD': 'postgres',
+        'HOST': 'localhost',
+        'PORT': '5432',
     },
-    "taskmanager_org_a": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": "taskmanager_org_a",
-        "USER": "postgres",
-        "PASSWORD": "postgres",
-        "HOST": "localhost",
-        "PORT": "5432",
+    'taskmanager_org_a': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'taskmanager_org_a',
+        'USER': 'postgres',
+        'PASSWORD': 'postgres',
+        'HOST': 'localhost',
+        'PORT': '5432',
     },
-    "taskmanager_org_b": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": "taskmanager_org_b",
-        "USER": "postgres",
-        "PASSWORD": "postgres",
-        "HOST": "localhost",
-        "PORT": "5432",
+    'taskmanager_org_b': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'taskmanager_org_b',
+        'USER': 'postgres',
+        'PASSWORD': 'postgres',
+        'HOST': 'localhost',
+        'PORT': '5432',
     },
 }
 
