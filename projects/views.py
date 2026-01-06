@@ -26,56 +26,6 @@ class ProjectViewSet(viewsets.ModelViewSet):
             qs = qs.filter(organization=user.organization)
         return qs
 
-    def perform_create(self, serializer):
-        project = serializer.save(
-            organization=self.request.user.organization,
-            created_by=self.request.user
-        )
-
-        # Audit log
-        AuditLog.objects.create(
-            organization=self.request.user.organization,
-            user=self.request.user,
-            action='create',
-            model_name='Project',
-            object_id=project.id,
-            changes={},
-            ip_address=self.request.META.get('REMOTE_ADDR'),
-            timestamp=timezone.now()
-        )
-
-    def perform_update(self, serializer):
-        old_data = ProjectSerializer(self.get_object()).data
-        project = serializer.save()
-
-        # Audit log with old/new changes
-        AuditLog.objects.create(
-            organization=self.request.user.organization,
-            user=self.request.user,
-            action='update',
-            model_name='Project',
-            object_id=project.id,
-            changes={"old": old_data, "new": ProjectSerializer(project).data},
-            ip_address=self.request.META.get('REMOTE_ADDR'),
-            timestamp=timezone.now()
-        )
-
-    def perform_destroy(self, instance):
-        old_data = ProjectSerializer(instance).data
-        instance.delete()
-
-        # Audit log
-        AuditLog.objects.create(
-            organization=self.request.user.organization,
-            user=self.request.user,
-            action='delete',
-            model_name='Project',
-            object_id=old_data['id'],
-            changes={"old": old_data, "new": None},
-            ip_address=self.request.META.get('REMOTE_ADDR'),
-            timestamp=timezone.now()
-        )
-
     @action(detail=True, methods=['get'])
     def stats(self, request, pk=None):
         """

@@ -18,18 +18,6 @@ class RegisterView(APIView):
         serializer = RegisterSerializer(data=request.data)
         if serializer.is_valid():
             user = serializer.save()
-
-            # Audit log
-            AuditLog.objects.create(
-                organization=user.organization,
-                user=user,
-                action='create',
-                model_name='User',
-                object_id=user.id,
-                changes={},
-                ip_address=get_client_ip(request),
-                timestamp=timezone.now()
-            )
             return Response({"message": "User registered successfully"}, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -46,18 +34,6 @@ class LoginView(APIView):
 
         refresh = RefreshToken.for_user(user)
         access_token = str(refresh.access_token)
-
-        # Audit log
-        AuditLog.objects.create(
-            organization=user.organization,
-            user=user,
-            action='login',
-            model_name='User',
-            object_id=user.id,
-            changes={},
-            ip_address=get_client_ip(request),
-            timestamp=timezone.now()
-        )
 
         return Response({
             "access": access_token,
@@ -77,16 +53,4 @@ class LogoutView(APIView):
             # Optionally blacklist token
             from rest_framework_simplejwt.token_blacklist.models import OutstandingToken
             OutstandingToken.objects.filter(token=token).delete()
-
-        # Audit log
-        AuditLog.objects.create(
-            organization=user.organization,
-            user=user,
-            action='logout',
-            model_name='User',
-            object_id=user.id,
-            changes={},
-            ip_address=get_client_ip(request),
-            timestamp=timezone.now()
-        )
         return Response({"message": "Logged out successfully"})

@@ -60,3 +60,6 @@ class AuditLog(models.Model):
     changes = models.JSONField()
     ip_address = models.GenericIPAddressField()
     timestamp = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.user} {self.action} {self.model_name}({self.object_id})"
