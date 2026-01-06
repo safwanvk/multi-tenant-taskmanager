@@ -1,10 +1,3 @@
-import threading
-
-_thread_locals = threading.local()
-
-def get_current_db():
-    return getattr(_thread_locals, "db", None)
-
 class TenantMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
@@ -13,12 +6,15 @@ class TenantMiddleware:
         port = request.get_port()
 
         if port == "8000":
-            _thread_locals.db = "taskmanager_org_a"
+            request.tenant_db = "taskmanager_org_a"
+            request.organization = "ORG_A"
         elif port == "7000":
-            _thread_locals.db = "taskmanager_org_b"
+            request.tenant_db = "taskmanager_org_b"
+            request.organization = "ORG_B"
         elif port == "9000":
-            _thread_locals.db = "taskmanager_main"
+            request.tenant_db = "taskmanager_main"
+            request.organization = "MAIN"
         else:
-            _thread_locals.db = None
+            raise Exception("Invalid tenant access")
 
         return self.get_response(request)

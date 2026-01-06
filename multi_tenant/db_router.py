@@ -1,12 +1,15 @@
-from multi_tenant.middleware import get_current_db
-
 class TenantRouter:
 
     def db_for_read(self, model, **hints):
-        return get_current_db()
+        request = hints.get("request")
+        if request:
+            return request.tenant_db
 
     def db_for_write(self, model, **hints):
-        return get_current_db()
+        request = hints.get("request")
+        if request:
+            return request.tenant_db
+        return None
 
     def allow_relation(self, obj1, obj2, **hints):
         if (
